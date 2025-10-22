@@ -1,0 +1,1 @@
+[2025-10-19T19:07:27.368+0000] {scheduler_job_runner.py:769} ERROR - Executor reports task instance <TaskInstance: TRansform_minio_.Transform_minio scheduled__2025-10-18T00:00:00+00:00 [queued]> finished (failed) although the task says it's queued. (Info: None) Was the task killed externally?

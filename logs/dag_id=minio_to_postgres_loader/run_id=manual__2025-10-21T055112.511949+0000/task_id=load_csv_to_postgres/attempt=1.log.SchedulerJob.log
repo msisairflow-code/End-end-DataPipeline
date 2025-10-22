@@ -1,0 +1,1 @@
+[2025-10-21T06:12:51.215+0000] {scheduler_job_runner.py:769} ERROR - Executor reports task instance <TaskInstance: minio_to_postgres_loader.load_csv_to_postgres manual__2025-10-21T05:51:12.511949+00:00 [queued]> finished (failed) although the task says it's queued. (Info: None) Was the task killed externally?

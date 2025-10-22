@@ -1,0 +1,55 @@
+[2025-10-19T19:12:51.104+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-19T19:12:51.987+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: TRansform_minio_.Transform_minio manual__2025-10-19T19:06:35.659634+00:00 [queued]>
+[2025-10-19T19:12:52.016+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: TRansform_minio_.Transform_minio manual__2025-10-19T19:06:35.659634+00:00 [queued]>
+[2025-10-19T19:12:52.018+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2025-10-19T19:12:52.233+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): Transform_minio> on 2025-10-19 19:06:35.659634+00:00
+[2025-10-19T19:12:52.490+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=2895) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-19T19:12:52.585+0000] {standard_task_runner.py:63} INFO - Started process 2917 to run task
+[2025-10-19T19:12:52.591+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'TRansform_minio_', 'Transform_minio', 'manual__2025-10-19T19:06:35.659634+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/tranform_minio_minio.py', '--cfg-path', '/tmp/tmp4h5gx81l']
+[2025-10-19T19:12:52.601+0000] {standard_task_runner.py:91} INFO - Job 5: Subtask Transform_minio
+[2025-10-19T19:12:53.585+0000] {task_command.py:426} INFO - Running <TaskInstance: TRansform_minio_.Transform_minio manual__2025-10-19T19:06:35.659634+00:00 [running]> on host 38fde6d959bb
+[2025-10-19T19:12:55.385+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='TRansform_minio_' AIRFLOW_CTX_TASK_ID='Transform_minio' AIRFLOW_CTX_EXECUTION_DATE='2025-10-19T19:06:35.659634+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-10-19T19:06:35.659634+00:00'
+[2025-10-19T19:12:55.388+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-19T19:12:57.795+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-19T19:12:57.802+0000] {taskinstance.py:2905} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3791, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "index.pyx", line 152, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 181, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7080, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'Price'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 465, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 432, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 401, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 235, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 252, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/tranform_minio_minio.py", line 38, in transform_minio
+    df["Price_Updated"] = df["Price"] * 1.10
+                          ~~^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/frame.py", line 3893, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/pandas/core/indexes/base.py", line 3798, in get_loc
+    raise KeyError(key) from err
+KeyError: 'Price'
+[2025-10-19T19:12:59.599+0000] {taskinstance.py:1206} INFO - Marking task as FAILED. dag_id=TRansform_minio_, task_id=Transform_minio, run_id=manual__2025-10-19T19:06:35.659634+00:00, execution_date=20251019T190635, start_date=20251019T191251, end_date=20251019T191259
+[2025-10-19T19:13:00.486+0000] {standard_task_runner.py:110} ERROR - Failed to execute job 5 for task Transform_minio ('Price'; 2917)
+[2025-10-19T19:13:00.985+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 1
+[2025-10-19T19:13:01.290+0000] {local_task_job_runner.py:222} INFO - ::endgroup::
