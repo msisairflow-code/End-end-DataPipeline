@@ -26,7 +26,9 @@ def extract_load(**context):
     # List of tickers
     tickers = [
         "AAPL"
-        # , "MSFT", "GOOGL", "AMZN", "META", "TSLA", "NVDA", "BRK-B", "JPM", "JNJ",
+        , "MSFT"
+        #, "GOOGL", "AMZN"
+        #, "META", "TSLA", "NVDA", "BRK-B", "JPM", "JNJ",
         # "V", "UNH", "PG", "MA", "HD", "XOM", "LLY", "ABBV", "MRK", "PEP"
         # "AVGO", "COST", "KO", "ADBE", "CSCO", "TMO", "WMT", "ACN", "CVX", "MCD",
         # "DHR", "NKE", "AMD", "CRM", "TXN", "AMGN", "QCOM", "UNP", "LIN", "INTC",

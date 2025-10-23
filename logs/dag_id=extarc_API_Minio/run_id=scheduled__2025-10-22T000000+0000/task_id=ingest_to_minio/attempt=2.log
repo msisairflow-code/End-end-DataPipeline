@@ -1,0 +1,19 @@
+[2025-10-23T17:16:31.478+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-23T17:16:31.866+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: extarc_API_Minio.ingest_to_minio scheduled__2025-10-22T00:00:00+00:00 [queued]>
+[2025-10-23T17:16:31.904+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: extarc_API_Minio.ingest_to_minio scheduled__2025-10-22T00:00:00+00:00 [queued]>
+[2025-10-23T17:16:31.906+0000] {taskinstance.py:2306} INFO - Starting attempt 2 of 2
+[2025-10-23T17:16:32.041+0000] {taskinstance.py:2330} INFO - Executing <Task(PythonOperator): ingest_to_minio> on 2025-10-22 00:00:00+00:00
+[2025-10-23T17:16:32.113+0000] {logging_mixin.py:188} WARNING - /home/***/.local/lib/python3.12/site-packages/***/task/task_runner/standard_task_runner.py:61 DeprecationWarning: This process (pid=269) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2025-10-23T17:16:32.124+0000] {standard_task_runner.py:63} INFO - Started process 325 to run task
+[2025-10-23T17:16:32.129+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'extarc_API_Minio', 'ingest_to_minio', 'scheduled__2025-10-22T00:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/extract_yfin_minio.py', '--cfg-path', '/tmp/tmpm700ms0d']
+[2025-10-23T17:16:32.155+0000] {standard_task_runner.py:91} INFO - Job 5: Subtask ingest_to_minio
+[2025-10-23T17:16:33.803+0000] {task_command.py:426} INFO - Running <TaskInstance: extarc_API_Minio.ingest_to_minio scheduled__2025-10-22T00:00:00+00:00 [running]> on host 72ba431ea54d
+[2025-10-23T17:16:35.017+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='extarc_API_Minio' AIRFLOW_CTX_TASK_ID='ingest_to_minio' AIRFLOW_CTX_EXECUTION_DATE='2025-10-22T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-10-22T00:00:00+00:00'
+[2025-10-23T17:16:35.021+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-23T17:16:35.284+0000] {cache.py:338} INFO - Failed to create CookieCache, reason: Error creating CookieCache folder: '/home/***/.cache/py-yfinance' reason: [Errno 17] File exists: '/home/***/.cache/py-yfinance'. CookieCache will not be used. Tip: You can direct cache to use a different location with 'set_tz_cache_location(mylocation)'
+[2025-10-23T17:16:42.154+0000] {python.py:237} INFO - Done. Returned value was: None
+[2025-10-23T17:16:42.157+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-23T17:16:42.328+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=extarc_API_Minio, task_id=ingest_to_minio, run_id=scheduled__2025-10-22T00:00:00+00:00, execution_date=20251022T000000, start_date=20251023T171631, end_date=20251023T171642
+[2025-10-23T17:16:42.750+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-10-23T17:16:43.046+0000] {taskinstance.py:3503} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-10-23T17:16:43.144+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

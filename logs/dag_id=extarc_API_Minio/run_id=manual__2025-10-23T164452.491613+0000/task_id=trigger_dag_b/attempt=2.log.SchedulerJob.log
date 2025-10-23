@@ -1,0 +1,1 @@
+[2025-10-23T17:23:34.219+0000] {scheduler_job_runner.py:769} ERROR - Executor reports task instance <TaskInstance: extarc_API_Minio.trigger_dag_b manual__2025-10-23T16:44:52.491613+00:00 [queued]> finished (failed) although the task says it's queued. (Info: None) Was the task killed externally?

@@ -1,1 +1,0 @@
-[2025-10-19T18:01:54.555+0000] {scheduler_job_runner.py:769} ERROR - Executor reports task instance <TaskInstance: extarc_API_Minio.ingest_to_minio scheduled__2025-10-18T00:00:00+00:00 [queued]> finished (failed) although the task says it's queued. (Info: None) Was the task killed externally?
